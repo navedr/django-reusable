@@ -76,3 +76,26 @@ class ErrorTrackerViewTests(TestCase):
         response = self.client.get('/reusable/errors/')
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'django_reusable/css/admin/overrides.css')
+
+
+class EnhancedAdminInlineMediaTests(SimpleTestCase):
+    """The inline's script is added as a proper Media asset, which Django 6.1 can render."""
+
+    def _inline(self):
+        from django.contrib import admin
+        from django.contrib.auth.models import Group, Permission
+        from django_reusable.admin.mixins import EnhancedAdminInlineMixin
+
+        class PermissionInline(EnhancedAdminInlineMixin, admin.TabularInline):
+            model = Permission
+
+        return PermissionInline(Group, admin.site)
+
+    def test_media_renders_with_the_inline_script(self):
+        html = str(self._inline().media)
+        self.assertEqual(html.count('django_reusable/js/enhanced-admin-inline.js'), 1)
+
+    def test_media_is_not_mutated_between_calls(self):
+        inline = self._inline()
+        str(inline.media)
+        self.assertEqual(str(inline.media).count('enhanced-admin-inline.js'), 1)

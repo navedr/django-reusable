@@ -1,5 +1,6 @@
 from copy import deepcopy
 
+from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.options import BaseModelAdmin, InlineModelAdmin
 from django.core.exceptions import PermissionDenied
@@ -64,16 +65,7 @@ class EnhancedAdminInlineMixin(InlineModelAdmin):
 
     @property
     def media(self):
-        media = super().media
-        js = 'django_reusable/js/enhanced-admin-inline.js'
-        if hasattr(media, '_js_lists'):
-            if media._js_lists:
-                media._js_lists[0].append(js)
-            else:
-                media._js_lists = [[js]]
-        else:
-            media._js.append(js)
-        return media
+        return super().media + forms.Media(js=['django_reusable/js/enhanced-admin-inline.js'])
 
 
 class EnhancedBaseAdminMixin(BaseModelAdmin):

@@ -9,5 +9,7 @@
 - `pytz` and `six` are no longer used (`zoneinfo` / `str`); `pytz` is no longer a dependency.
 - `default_app_config` removed; the app config is discovered through `django_reusable/apps.py`.
 - Templates use `{% load static %}` and the `bootstrap4` crispy template pack (`crispy-bootstrap4` is now a dependency).
+- `EnhancedAdminInlineMixin.media` adds its script as a `forms.Media` asset; the bare string it appended
+  before cannot be rendered on Django 6.1.
 - New migration `0002_error_ordering_meta` (state-only Meta options change, no schema change).
 - Tests added under `tests/` (`python -m django test --settings=tests.settings`).
