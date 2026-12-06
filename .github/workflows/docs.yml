@@ -29,10 +29,10 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install mkdocs-material "mkdocstrings[python]" Django django-tables2 django-crispy-forms
+        run: pip install mkdocs-material "mkdocstrings[python]" 'Django>=5.2' django-tables2 django-crispy-forms
 
       - name: Build docs
         run: mkdocs build

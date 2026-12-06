@@ -6,7 +6,8 @@ import os
 import random
 import uuid
 from collections import namedtuple, OrderedDict
-from datetime import datetime, date
+from datetime import datetime, date, timezone as dt_timezone
+from zoneinfo import ZoneInfo
 from tempfile import NamedTemporaryFile
 
 from django import forms
@@ -23,9 +24,9 @@ from django.template import engines
 from django.urls import resolve
 from django.utils import encoding
 from django.utils.encoding import Promise, force_str
+from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.views.generic import TemplateView
-from pytz import timezone, utc
 
 from .conversion import is_number, is_int
 
@@ -606,22 +607,23 @@ def list_to_table(data, table_class='', has_header=False):
         has_header: If True, treat the first row as ``<thead>``.
 
     Returns:
-        str: HTML table markup.
+        SafeString: HTML table markup. Cell values are escaped with
+        ``conditional_escape``, so values already marked safe stay HTML.
     """
     def _get_table_part(rows, group_tag, cell_tag):
-        _html = ['<%s>' % group_tag]
-        for index, row in enumerate(rows):
-            _html.extend(['<tr>'] + imap(lambda x: '<{t}>{v}</{t}>'.format(t=cell_tag, v=x), row) + ['</tr>'])
-        _html.append('</%s>' % group_tag)
-        return _html
+        body = format_html_join(
+            '',
+            '<tr>{}</tr>',
+            ((format_html_join('', '<{0}>{1}</{0}>', ((cell_tag, value) for value in row)),) for row in rows),
+        )
+        return format_html('<{0}>{1}</{0}>', group_tag, body)
 
-    html = ['<table class="%s">' % table_class]
+    parts = []
     if has_header:
-        html.extend(_get_table_part(data[:1], 'thead', 'th'))
+        parts.append(_get_table_part(data[:1], 'thead', 'th'))
         data = data[1:]
-    html.extend(_get_table_part(data, 'tbody', 'td'))
-    html.append('</table>')
-    return ''.join(html)
+    parts.append(_get_table_part(data, 'tbody', 'td'))
+    return format_html('<table class="{}">{}</table>', table_class, mark_safe(''.join(parts)))
 
 
 def list_to_ul(iterable, css_class_name=''):
@@ -636,7 +638,8 @@ def list_to_ul(iterable, css_class_name=''):
     """
     if not iterable:
         return ''
-    return mark_safe(f'''<ul class="{css_class_name}">{"".join(f"<li>{value}</li>" for value in iterable)}</ul>''')
+    items = format_html_join('', '<li>{}</li>', ((value,) for value in iterable))
+    return format_html('<ul class="{}">{}</ul>', css_class_name, items)
 
 
 def get_id_from_url(request):
@@ -901,8 +904,8 @@ def get_csv_bytes(data):
 
 
 def get_html_list_from_iterable(iterable, fn, tag='ul'):
-    list_items = ''.join([f'<li>{fn(value)}</li>' for value in iterable])
-    return mark_safe(f'<{tag}>{list_items}</{tag}>')
+    list_items = format_html_join('', '<li>{}</li>', ((fn(value),) for value in iterable))
+    return format_html('<{0}>{1}</{0}>', tag, list_items)
 
 
 def get_json_bytes(data):
@@ -936,9 +939,8 @@ def get_tz_offset(dt, timezone_name='US/Pacific'):
     Returns:
         float: UTC offset in hours.
     """
-    tz = timezone(timezone_name)
-    target_dt = tz.localize(dt)
-    utc_dt = utc.localize(dt)
+    target_dt = dt.replace(tzinfo=ZoneInfo(timezone_name))
+    utc_dt = dt.replace(tzinfo=dt_timezone.utc)
     return (utc_dt - target_dt).total_seconds() / 3600
 
 

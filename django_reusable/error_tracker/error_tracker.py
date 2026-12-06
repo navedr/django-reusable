@@ -7,7 +7,6 @@ import types
 from hashlib import sha256
 from io import StringIO
 
-import six
 from django.http import QueryDict, RawPostDataException
 
 from django_reusable.logging.loggers import PrintLogger
@@ -70,7 +69,7 @@ def format_frame(x, max_elements, max_string, max_recursion, masking=None):
         return _it_to_string("set([%s])", sorted(x))
     elif type(x) == frozenset:
         return _it_to_string("frozenset([%s])", sorted(x))
-    elif isinstance(x, six.string_types) and max_string < len(x):
+    elif isinstance(x, str) and max_string < len(x):
         return repr(x[:max_string] + "...")
     elif type(x) == QueryDict:
         x = x.dict()

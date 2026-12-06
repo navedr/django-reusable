@@ -8,9 +8,9 @@ pip install django-reusable
 
 ## Prerequisites
 
-- **Django >= 2.0**
-- **django-tables2 >= 1.21.2** (used by CRUD views)
-- **django-crispy-forms >= 1.7.2** (used by form rendering)
+- **Python >= 3.12** and **Django >= 5.2** (version 16.0 and later; projects on older Django stay on 15.x)
+- **django-tables2 >= 3.0** (used by CRUD views)
+- **django-crispy-forms >= 2.3** and **crispy-bootstrap4** (used by form rendering; set `CRISPY_TEMPLATE_PACK = 'bootstrap4'`)
 - **pypugjs** (optional, required if using the built-in `.pug` templates)
 
 ## Configuration

@@ -1,4 +1,3 @@
-default_app_config = 'django_reusable.config.DjangoReusableConfig'
 from django_reusable.admin.theme import generate_admin_theme_colors
 
 

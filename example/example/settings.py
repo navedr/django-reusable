@@ -30,7 +30,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'django_reusable',
-    'suit',
+    'suit5',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'django_tables2',
     'crispy_forms',
+    'crispy_bootstrap4',
     'django_extensions',
 
     'company',
@@ -133,8 +134,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 LOGIN_URL = '/login/'
@@ -164,3 +163,6 @@ REUSABLE_PY_TO_TS_MAP = {
     os.path.join(BASE_DIR, 'company', 'constants.py'): os.path.join(BASE_DIR, 'company', 'Shared.interface.ts'),
     os.path.join(BASE_DIR, 'company', 'constants2.py'): os.path.join(BASE_DIR, 'company', 'Shared.interface.ts')
 }
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap4'
+CRISPY_TEMPLATE_PACK = 'bootstrap4'

@@ -22,10 +22,13 @@ A collection of reusable utilities for Django projects.
 
 ### Prerequisites
 
-- Django >= 2.2
-- django-tables2 >= 1.21.2
-- django-crispy-forms >= 1.7.2
-- pypugjs >= 5.6.0
+- Python >= 3.12
+- Django >= 5.2 (tested on 5.2, 6.0 and 6.1)
+- django-tables2 >= 3.0
+- django-crispy-forms >= 2.3 with the `crispy-bootstrap4` template pack
+- pypugjs >= 5.6.0 (optional, only for the built-in `.pug` templates)
+
+> **Version 16.0 requires Django 5.2+ and Python 3.12+.** Projects on older Django stay on 15.x.
 
 ### Installation
 

@@ -1,8 +1,9 @@
-Django==2.0.5
-twine==4.0.0
-setuptools==62.1.0
-wheel==0.37.1
-django-tables2==1.21.2
-django-crispy-forms==1.7.2
-django-formtools==2.1
-urllib3==1.26.16
+Django>=5.2,<6.2
+twine
+setuptools
+wheel
+build
+django-tables2>=3.0
+django-crispy-forms>=2.3
+crispy-bootstrap4
+django-formtools
