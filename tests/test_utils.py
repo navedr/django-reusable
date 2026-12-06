@@ -63,3 +63,26 @@ class TzOffsetTests(SimpleTestCase):
     def test_pacific_offsets(self):
         self.assertEqual(get_tz_offset(datetime(2024, 1, 15, 12, 0)), -8)
         self.assertEqual(get_tz_offset(datetime(2024, 7, 15, 12, 0)), -7)
+
+
+class EscapingHelpersTests(SimpleTestCase):
+    def test_image_escapes_urls(self):
+        from django_reusable.utils.utils import image
+
+        class Obj:
+            def find_full_image_url(self, name):
+                return "x'><script>"
+
+        html = image(Obj(), 'f', '/ok.png')
+        self.assertNotIn('<script>', html)
+        self.assertIn("src='/ok.png'", html)
+
+    def test_file_link_widget_escapes(self):
+        import os
+        import tempfile
+        from django_reusable.forms.widgets import FileLinkWidget
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'a.txt'), 'w').close()
+            link = FileLinkWidget(d, '/m"><b>').get_link('a.txt')
+        self.assertNotIn('<b>', link)
+        self.assertIn('href="/m&quot;&gt;&lt;b&gt;/a.txt"', link)

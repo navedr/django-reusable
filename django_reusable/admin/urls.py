@@ -1,5 +1,5 @@
 from django.urls import reverse, NoReverseMatch
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 
 DEFAULT_SITE = 'admin'
 
@@ -47,8 +47,8 @@ class ModelURLs:
     def get_change_link(self):
         if self.pk:
             try:
-                return mark_safe(u'<a href="{w}" class="admin-edit-link">Details</a>'.format(
-                    w=self.get_obj_change_url()))
+                return format_html('<a href="{}" class="admin-edit-link">Details</a>',
+                                   self.get_obj_change_url())
             except NoReverseMatch:
                 pass
         return None

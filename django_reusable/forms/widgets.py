@@ -2,6 +2,7 @@ import json
 import os
 
 from django import forms
+from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
 from django_reusable.utils import xstr
@@ -25,8 +26,8 @@ class FileLinkWidget(forms.TextInput):
 
     def get_link(self, value):
         if value and os.path.exists(os.path.join(self.base_path, value)):
-            return mark_safe('<a href="%s" target="_blank" class="btn btn-default">Open</a>' %
-                             os.path.join(self.base_url, value))
+            return format_html('<a href="{}" target="_blank" class="btn btn-default">Open</a>',
+                               os.path.join(self.base_url, value))
         return ''
 
     def render(self, name, value, attrs=None, renderer=None):

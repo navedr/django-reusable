@@ -9,6 +9,7 @@ from django.db import transaction, models
 from django.db.models import QuerySet, Q
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy, include, re_path
+from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.views.generic import CreateView, UpdateView, DeleteView
 from django_tables2 import SingleTableView, LinkColumn, A
@@ -16,6 +17,11 @@ from django_tables2 import SingleTableView, LinkColumn, A
 from django_reusable.django_tables2.table_mixins import EnhancedTable
 from django_reusable.utils import find
 from django_reusable.utils.user_utils import current_user_has_perms
+
+
+def _items_to_ul(items):
+    """Render items as ``<ul><li>..</li></ul>``; items not marked safe are HTML-escaped."""
+    return format_html('<ul>{}</ul>', format_html_join('', '<li>{}</li>', ((x,) for x in items)))
 
 
 class CRUDViews(UserPassesTestMixin, SingleTableView):
@@ -305,7 +311,7 @@ class CRUDViews(UserPassesTestMixin, SingleTableView):
                                 '_', ' ').title()
                 for k, v in all_data.items():
                     if isinstance(v, QuerySet):
-                        all_data[k] = mark_safe('<ul>' + ''.join([f'<li>{x}</li>' for x in v]) + '</ul>')
+                        all_data[k] = _items_to_ul(v)
                 context_data['all_data'] = OrderedDict(
                     (all_field_labels.get(k, k), v) for (k, v) in all_data.items())
 

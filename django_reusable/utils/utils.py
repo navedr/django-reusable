@@ -554,8 +554,8 @@ def image(instance, file_name, image_url):
     if image_url:
         urls = [image_url, instance.find_full_image_url(file_name)]
         return mark_safe('<br>Full Image:<br>'.join([
-            "<a href='%(image_url)s' target='_blank'><img style='max-width: 100px' src='%(image_url)s' alt='Image 1'"
-            " /></a>" % {'image_url': url} for url in urls if url]))
+            format_html("<a href='{0}' target='_blank'><img style='max-width: 100px' src='{0}' alt='Image 1'"
+                        " /></a>", url) for url in urls if url]))
 
 
 def get_pdf_response_from_file(pdf, file_name):

@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.http import HttpResponseRedirect, JsonResponse, HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse, path
+from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
 from django_reusable.admin.filters import SearchInFilter
@@ -644,8 +645,8 @@ class EnhancedAdminMixin(admin.ModelAdmin,
 
     @staticmethod
     def lazy_list_placeholder(field_name, pk):
-        return mark_safe(f'<span class="dr-lazy-list" data-field="{field_name}" data-pk="{pk}"'
-                         f' style="color:#999">Loading...</span>')
+        return format_html('<span class="dr-lazy-list" data-field="{}" data-pk="{}"'
+                           ' style="color:#999">Loading...</span>', field_name, pk)
 
     def _get_lazy_field_content(self, request, object_id, field_name):
         method = getattr(self, f'get_{field_name}_content', None)

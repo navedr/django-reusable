@@ -6,7 +6,7 @@ from collections import namedtuple
 from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator, EmptyPage
 from django.db import models
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from django.utils.timezone import now
 
 from django_reusable.admin.urls import ModelURLs
@@ -40,8 +40,8 @@ class GenericRelationMixin(models.Model):
 
     @property
     def content_object_link(self):
-        return mark_safe(f'''{self.content_type}: <a target="_blank" 
-        href="{self.content_object.get_obj_change_url()}">{self.content_object}</a>''')
+        return format_html('{}: <a target="_blank" \n        href="{}">{}</a>', self.content_type,
+                           self.content_object.get_obj_change_url(), self.content_object)
 
     @property
     def this_content_object(self):
